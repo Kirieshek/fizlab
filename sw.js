@@ -1,5 +1,5 @@
 /* Физлаб: работа без интернета. Версия подставляется при сборке. */
-const V='fizlab-3d1534ce462f',CORE=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const V='fizlab-37a914fe4bb1',CORE=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fizlab-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
